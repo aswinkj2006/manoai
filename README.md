@@ -1,144 +1,80 @@
-<div align="center">
-  <img src="public/vite.svg" alt="Mano.ai Logo" width="80" height="80">
-  <h1>Mano.ai</h1>
-  <p><strong>A Gamified, AI-Powered Sign Language Learning Platform & Real-Time Translator</strong></p>
+<p align="center">
+  <img src="assets/readme/hero.svg" alt="Mano.ai — AI Sign Language Learning &amp; 3D Avatar Platform" width="100%" />
+</p>
 
-  [![Live Demo](https://img.shields.io/badge/Live_Demo-manoai--seven.vercel.app-00E5FF?style=for-the-badge&logo=vercel)](https://manoai-seven.vercel.app/)
-  
-  [![React](https://img.shields.io/badge/React-19.0-61DAFB?style=flat-square&logo=react)](https://react.dev/)
-  [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
-  [![MediaPipe](https://img.shields.io/badge/AI_Powered-MediaPipe-FF6D00?style=flat-square&logo=google)]()
-  [![Three.js](https://img.shields.io/badge/3D_Avatar-Three.js-000000?style=flat-square&logo=three.js)]()
-</div>
+<p align="center">
+  <strong>Gamified sign language learning platform with real-time MediaPipe hand tracking, Three.js 3D hand avatars, and Bridge translation mode.</strong>
+</p>
 
-<br />
-
-## 🌟 About The Project
-
-**Mano.ai** is an innovative, accessible application designed to bridge the communication gap between the hearing and the Deaf communities. It takes inspiration from popular gamified learning apps (like Duolingo) but completely reimagines them for sign language. 
-
-Through highly responsive **AI Hand Tracking (MediaPipe)**, interactive **3D Avatars (Three.js)**, and an engaging reward system (Streaks, XP, and global Leaderboards), learning sign language becomes incredibly accessible and addictively fun.
-
-Beyond just learning, the app features **The Bridge**, an accessibility mode acting as a real-time translator: it listens to spoken speech and instantly translates it into 3D sign language animations to foster seamless face-to-face communication.
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" /></a>
+  <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black" alt="React 19" />
+  <img src="https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white" alt="TypeScript" />
+  <a href="https://manoai-seven.vercel.app/"><img src="https://img.shields.io/badge/Live-Vercel-000000?logo=vercel" alt="Live Demo" /></a>
+  <img src="https://img.shields.io/github/last-commit/aswinkj2006/manoai" alt="Last Commit" />
+</p>
 
 ---
 
-## ✨ Key Features
+## Overview
 
-* **📚 Interactive Gamified Lessons**: Learn alphabets, greetings, and common words with a structured curriculum. 
-* **📷 Real-Time AI Tracking**: Practice signs physically. The app uses the device's webcam and Google MediaPipe to verify your signs with high accuracy.
-* **🧊 3D Sign Language Avatars**: View intricate hand models demonstrating signs from multiple angles seamlessly implemented via React Three Fiber.
-* **🌉 The Bridge Mode**: Point your device at a hearing person speaking. The app will generate live captions and dynamically sign the words using the 3D Avatar!
-* **🏆 Leaderboards & Daily Quests**: Compete with others globally, track XP, maintain streaks, and accomplish daily missions to unlock achievements.
-* **🎛 Multi-Dialect Ready**: Built with localization in mind (ASL, BSL, ISL region toggling available in Settings).
-* **💎 Premium Aesthetic**: Developed with a stunning, modern dark-mode UI incorporating "glassmorphism", neon glows, and buttery-smooth `framer-motion` animations.
+**Mano.ai** combines gamified sign-language lessons with live computer-vision feedback and 3D hand-pose rendering. Using `@mediapipe/tasks-vision`, `fingerpose`, `react-webcam`, and `@react-three/fiber`, learners can practice ASL alphabet and number gestures on camera, inspect 3D avatar poses from any angle, and use **Bridge Mode** (`BridgeMode.tsx`) to translate speech into live captions and 3D sign poses.
 
----
+> **Live Demo:** [manoai-seven.vercel.app](https://manoai-seven.vercel.app/) *(allow camera access for `AITracker` practice)*
 
-## 🚀 Live Demo
+## Screenshots / Preview
 
-Check out the live deployment of the application here:
-**[https://manoai-seven.vercel.app/](https://manoai-seven.vercel.app/)**
+<!-- TODO: add screenshots of the 3D AvatarViewer, AITracker webcam view, and LearningPath -->
 
-> **Note:** For the best experience, please allow Camera permissions when prompted. The AI Tracker relies on the webcam to evaluate your physical sign language practices.
+## Features
 
----
+- **Interactive Learning Path & Lessons (`LearningPath.tsx`, `Lesson.tsx`)**: Structured ASL alphabet and number course (`src/data/course.ts`) with progress tracking, XP, and confetti celebrations.
+- **Real-Time AI Hand Tracking (`AITracker.tsx`)**: Webcam gesture verification powered by `@mediapipe/tasks-vision` and `fingerpose` (`ASLGestures.ts`).
+- **3D Hand Avatar Viewer (`AvatarViewer.tsx`)**: Interactive Three.js / React Three Fiber 3D hand model demonstrating ASL poses.
+- **Bridge Mode (`BridgeMode.tsx`)**: Accessibility mode for live speech-to-sign translation.
+- **State & Motion**: Client state managed with Zustand (`src/store.ts`) and animated with Framer Motion.
 
-## 🛠 Tech Stack
+## Tech Stack
 
-* **Frontend Framework**: [React 19](https://react.dev/) with [Vite](https://vitejs.dev/)
-* **Language**: [TypeScript](https://www.typescriptlang.org/)
-* **State Management**: [Zustand](https://github.com/pmndrs/zustand)
-* **AI Computer Vision**: [@mediapipe/tasks-vision](https://developers.google.com/mediapipe)
-* **3D Rendering**: [Three.js](https://threejs.org/) + [@react-three/fiber](https://docs.pmnd.rs/react-three-fiber/) + [@react-three/drei](https://github.com/pmndrs/drei)
-* **Animations**: [Framer Motion](https://www.framer.com/motion/)
-* **Icons**: [Lucide React](https://lucide.dev/)
-* **Deployment**: [Vercel](https://vercel.com/)
+| Layer | Technology |
+|---|---|
+| Frontend | React 19, TypeScript, Vite 7, Zustand, Framer Motion |
+| AI & Vision | `@mediapipe/tasks-vision`, `fingerpose`, `react-webcam` |
+| 3D Rendering | Three.js, `@react-three/fiber`, `@react-three/drei` |
+| UI & Effects | Lucide React, `canvas-confetti` |
 
----
+## Getting Started
 
-## 💻 Running Locally
+```bash
+git clone https://github.com/aswinkj2006/manoai.git
+cd manoai
+npm install
+npm run dev
+```
 
-To get a local development environment up and running, follow these steps:
-
-### Prerequisites
-
-* Node.js (v18 or higher recommended)
-* npm or yarn or pnpm
-
-### Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/aswinkj2006/manoai.git
-   cd manoai
-   ```
-
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
-
-3. **Start the development server**
-   ```bash
-   npm run dev
-   ```
-
-4. **Open your browser**
-   Navigate to `http://localhost:5173/` to see the app in action!
-
-### Build for Production
+Open `http://localhost:5173` in your browser. To build for production:
 
 ```bash
 npm run build
-npm run preview # To preview the production bundle locally
 ```
 
----
-
-## 📂 Project Structure
+## Project Structure
 
 ```text
-manoai/
-├── public/                 # Static assets (3D models like hand.glb, icons)
+├── assets/readme/       # README hero SVG
 ├── src/
-│   ├── components/         # Reusable React components (BottomNav, Lesson, etc.)
-│   │   ├── AvatarViewer.tsx # 3D Canvas / Three.js Implementation
-│   │   ├── AITracker.tsx    # MediaPipe Hand Tracking Implementation
-│   │   ├── BridgeMode.tsx   # Speech-to-Sign Real-time Component
-│   │   └── ...
-│   ├── data/               # Static course data, curriculums, and lesson structure
-│   ├── store/              # Zustand global state (index.ts)
-│   ├── App.tsx             # Main routing and dashboard structure
-│   ├── App.css             # Global CSS Variables and Design System (Glassmorphism)
-│   └── main.tsx            # React Entry Point
-├── package.json
-└── vite.config.ts
+│   ├── components/      # AITracker, AvatarViewer, BridgeMode, LearningPath, Lesson, TopBar, BottomNav
+│   ├── data/            # Structured ASL course data (course.ts)
+│   ├── utils/           # ASL gesture definitions (ASLGestures.ts)
+│   ├── types/           # TypeScript declarations (fingerpose.d.ts)
+│   └── store.ts         # Zustand state store
+└── package.json         # Dependencies and Vite scripts
 ```
 
----
+## License
 
-## 🤝 Contributing
+This project is licensed under the [MIT License](LICENSE).
 
-Contributions are what make the open-source community such an amazing place to learn, inspire, and create. Any contributions you make are **greatly appreciated**.
+## Author
 
-1. Fork the Project
-2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the Branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
----
-
-## 🎨 Design System
-
-Mano.ai features a highly customized vanilla CSS setup utilizing:
-- **Neon Accents**: `rgba(0, 229, 255)` primary and `rgba(255, 0, 85)` secondary.
-- **Glassmorphism panels**: `backdrop-filter: blur(16px)` on semi-transparent backgrounds.
-- **Micro-interactions**: Hover lifts, ripple feedbacks, and smooth page transitions via Framer Motion.
-
----
-
-<div align="center">
-  <i>Built with ❤️ for accessible learning and communication.</i>
-</div>
+**Aswin K J** — [@aswinkj2006](https://github.com/aswinkj2006)
